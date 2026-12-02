@@ -38,6 +38,8 @@ plugins:
 # =============================================================
 exclude:
   - _scripts/
+  - .indexnow-state/
+  - search-manifest.json
   - .kiro/
   - _migration-notes.md
   - Gemfile

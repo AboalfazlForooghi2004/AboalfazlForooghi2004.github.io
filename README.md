@@ -132,3 +132,11 @@ Run `python3 -m unittest discover -s _scripts -v` before changing the sync logic
 ## Personal SEO
 
 English and Persian profile pages have reciprocal hreflang links, canonical URLs, WebSite and ProfilePage/Person JSON-LD, and a visible Persian name. Submit `https://aboalfazlforooghi2004.github.io/sitemap.xml` in Google Search Console after verifying ownership of the URL-prefix property. Request indexing for the homepage and /fa/. Keep GitHub and LinkedIn profile website links pointed at this site. No ranking or indexing guarantee is implied.
+
+## Search and AI discovery
+
+Public crawlers are allowed in robots.txt; no training-policy change is implied. llms.txt is an optional directory of public sources, not a Google or ChatGPT indexing requirement. Sitemap validation removes verification/key files from the search sitemap without removing the files themselves. After deployment, IndexNow is notified of changed, added or removed sitemap URLs. A GitHub Actions cache retains the last accepted manifest; repeated scheduled builds with unchanged content do not need submissions. An IndexNow failure is non-blocking and the next run retries relative to the last saved successful manifest. HTTP 200/202 indicates receipt, not indexing. Google and ChatGPT are not assumed to accept IndexNow directly.
+
+For visibility, check Search Console and Bing Webmaster Tools (AI Performance if available). ChatGPT referral links can include utm_source=chatgpt.com. GitHub Pages does not expose visitor logs to this repository; visitor analytics require an explicitly configured provider and appropriate privacy/consent setup. No tracking script has been enabled by default. Publish original technical notes with links to source code, actual measurements or clearly labeled models and limitations. No crawler access setting guarantees a citation.
+
+Portraits: the optional local asset package contains the approved generated portraits. The existing images stay in use until the binary assets are committed; never switch references to absent files.
