@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 HOST = "aboalfazlforooghi2004.github.io"
-KEY = "indexnow-7d4be2c890af4316a9e137c85f620bd1"
+KEY = "7d4be2c890af4316a9e137c85f620bd1"
 KEY_URL = f"https://{HOST}/{KEY}.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
