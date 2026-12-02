@@ -122,3 +122,13 @@ The home page links to the live public GitHub repository list, so new repositori
 - Projects support client-side text and type filtering; the blog supports search when posts exist. All content remains accessible without JavaScript.
 - Case studies and articles use heading-based navigation and preserve existing permalinks. No external frontend dependency was added.
 - Public GitHub repository lists stay linked rather than copied. Curated project entries remain manual.
+
+## Automatic public GitHub activity
+
+The Pages workflow refreshes data on main pushes, manual dispatch, and every six hours (GitHub may delay scheduled runs). The standard-library Python script in `_scripts/sync_github.py` uses anonymous GitHub API calls; it never reads private repositories or uses a personal token. Public repositories (including labeled forks and archives) and authored public pull requests are rendered as static HTML. Pull requests are split by upstream/own repository and state. Search is limited to the latest 1,000 PR matches by GitHub. Failed or incomplete API requests fail the build, leaving the previously deployed site online. Local builds can run `python3 _scripts/sync_github.py` first; without a snapshot the GitHub links remain usable.
+
+Run `python3 -m unittest discover -s _scripts -v` before changing the sync logic. Generated data is build-local and not committed.
+
+## Personal SEO
+
+English and Persian profile pages have reciprocal hreflang links, canonical URLs, WebSite and ProfilePage/Person JSON-LD, and a visible Persian name. Submit `https://aboalfazlforooghi2004.github.io/sitemap.xml` in Google Search Console after verifying ownership of the URL-prefix property. Request indexing for the homepage and /fa/. Keep GitHub and LinkedIn profile website links pointed at this site. No ranking or indexing guarantee is implied.

@@ -1,0 +1,7 @@
+<a class="repository-card github-card" data-filter-item href="{{ include.pr.url | escape }}">
+  <div>
+    <span class="portfolio-label">{{ include.pr.repository | escape }} #{{ include.pr.number }}</span>
+    <h3 dir="auto">{{ include.pr.title | escape }}</h3>
+    <div class="github-meta"><span class="pr-state pr-{{ include.pr.state | downcase }}">{{ include.pr.state }}</span><span>{% if include.pr.upstream %}Upstream{% else %}Own repository{% endif %}</span><time datetime="{{ include.pr.updated_at | escape }}">Updated {{ include.pr.updated_at | date: "%b %d, %Y" }}</time></div>
+  </div><span aria-hidden="true">↗</span>
+</a>

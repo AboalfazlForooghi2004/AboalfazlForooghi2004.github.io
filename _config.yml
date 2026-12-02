@@ -2,10 +2,12 @@
 # Site Settings
 # =============================================================
 title: "Abolfazl Foroughi — Network & Systems Engineer"
-description: "Network and systems engineering, Linux networking, programmable infrastructure, cloud-native networking and automation."
+description: "Abolfazl Foroughi (ابوالفضل فروغی), Network & Systems Engineer. Linux networking, SDN, Kubernetes, automation and open-source engineering."
 url: "https://aboalfazlforooghi2004.github.io"
 baseurl: ""
 author: "Abolfazl Foroughi"
+author_fa: "ابوالفضل فروغی"
+github_username: "AboalfazlForooghi2004"
 lang: "en"
 
 # =============================================================
@@ -35,6 +37,7 @@ plugins:
 # Items not needed in the Jekyll build output.
 # =============================================================
 exclude:
+  - _scripts/
   - .kiro/
   - _migration-notes.md
   - Gemfile

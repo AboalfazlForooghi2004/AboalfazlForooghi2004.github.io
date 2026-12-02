@@ -12,6 +12,7 @@
       <li><a href="{{ '/#contact' | relative_url }}" class="nav__link">Contact</a></li>
     </ul>
     <div class="nav-tools">
+      {% if page.lang == "fa" %}<a class="language-link" href="{{ '/' | relative_url }}" lang="en" aria-label="English profile">EN</a>{% else %}<a class="language-link" href="{{ '/fa/' | relative_url }}" lang="fa" aria-label="نمایه فارسی">FA</a>{% endif %}
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" hidden><span aria-hidden="true" id="themeIcon">◐</span><span class="theme-label" id="themeLabel">Theme</span></button>
       <button class="nav__toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
     </div>
