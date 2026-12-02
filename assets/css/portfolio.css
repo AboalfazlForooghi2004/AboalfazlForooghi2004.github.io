@@ -181,3 +181,20 @@ pre code { overflow-wrap:normal !important; }
   .portfolio-actions .btn { flex:1 1 auto; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+/* Public activity and multilingual profile */
+.github-sync-note { color:var(--text-muted);font-size:.84rem;margin:.75rem 0 1.2rem;line-height:1.6; }
+.github-meta { display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center;margin:.8rem 0;color:var(--text-muted);font-size:.8rem; }
+.pr-state { font-weight:650;border:1px solid var(--border-primary);padding:.15rem .5rem;border-radius:6px; }
+.pr-open { color:var(--success); }
+.pr-merged { color:var(--accent-primary); }
+.pr-closed { color:var(--text-secondary); }
+.github-card .card__tags { gap:.4rem; }
+.language-link { display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:36px;font:600 .8rem var(--font-mono);color:var(--text-secondary); }
+.language-link:hover { color:var(--accent-primary); }
+.identity-fa { direction:rtl;text-align:left;color:var(--text-muted);font-size:1.05rem;margin-bottom:.8rem; }
+.persian-profile { text-align:right;line-height:1.9; }
+.persian-profile p { line-height:1.9; }
+html[lang="fa"] .header,html[lang="fa"] .footer { direction:ltr; }
+@media (min-width:961px) and (max-width:1100px) { .brand-name { display:none; } .nav { gap:.75rem; } }
+@media (max-width:370px) { .brand-name { display:none; } }

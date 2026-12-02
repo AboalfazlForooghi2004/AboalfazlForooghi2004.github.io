@@ -1,0 +1,9 @@
+<a class="repository-card github-card" data-filter-item href="{{ include.repo.url | escape }}">
+  <div>
+    <span class="portfolio-label">{% if include.repo.fork %}Fork{% else %}Public repository{% endif %}{% if include.repo.archived %} · Archived{% endif %}</span>
+    <h3>{{ include.repo.name | escape }}</h3>
+    {% if include.repo.description != "" %}<p dir="auto">{{ include.repo.description | escape }}</p>{% endif %}
+    <div class="github-meta">{% if include.repo.language != "" %}<span>{{ include.repo.language | escape }}</span>{% endif %}<span>★ {{ include.repo.stars }}</span><time datetime="{{ include.repo.updated_at | escape }}">Updated {{ include.repo.updated_at | date: "%b %d, %Y" }}</time></div>
+    {% if include.repo.topics.size > 0 %}<div class="card__tags">{% for topic in include.repo.topics limit: 6 %}<span class="tag">{{ topic | escape }}</span>{% endfor %}</div>{% endif %}
+  </div><span aria-hidden="true">↗</span>
+</a>

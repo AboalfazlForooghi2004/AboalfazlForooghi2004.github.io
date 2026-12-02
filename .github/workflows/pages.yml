@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -38,6 +40,12 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
+      - name: Test public sync
+        run: python3 -m unittest discover -s _scripts -v
+
+      - name: Refresh public GitHub data
+        run: python3 _scripts/sync_github.py
+
       - name: Build with Jekyll
         run: bundle exec jekyll build
         env:
@@ -48,7 +56,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
 
   # ----------------------------------------------------------------
-  # Deploy job — only on push to main, never on PRs
+  # Deploy job — main pushes, scheduled refreshes and manual runs
   # ----------------------------------------------------------------
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "Network & Systems Engineer"
+title: "Abolfazl Foroughi — Network & Systems Engineer"
 description: "Abolfazl Foroughi — network engineering, Linux datapaths, programmable infrastructure, and automation."
 permalink: /
 ---
@@ -11,6 +11,7 @@ permalink: /
       <div>
         <p class="portfolio-kicker">NETWORK &amp; SYSTEMS ENGINEER</p>
         <h1 id="intro-title">Abolfazl<br>Foroughi<span class="portfolio-accent">.</span></h1>
+        <p class="identity-fa" lang="fa" dir="rtl">ابوالفضل فروغی</p>
         <p class="portfolio-lead">I build and study network infrastructure, from Linux packet paths to programmable cloud and Kubernetes networks.</p>
         <p class="portfolio-muted">Interested in how packets move, how policies are enforced, and how we can verify what a system actually does.</p>
         <div class="portfolio-actions">
@@ -49,6 +50,12 @@ permalink: /
         <a href="https://github.com/AboalfazlForooghi2004?tab=repositories&amp;sort=updated"><div><h3>Latest public repositories</h3><p>Browse projects and experiments as they evolve.</p></div><span aria-hidden="true">↗</span></a>
         <a href="{{ '/open-source/' | relative_url }}"><div><h3>Open-source contributions</h3><p>Changes and contributions to the wider ecosystem.</p></div><span aria-hidden="true">→</span></a>
       </div>
+      {% if site.data.github_activity.repositories.size > 0 %}
+      <div class="portfolio-subsection"><h3>Recently updated repositories</h3>
+        <div class="repository-grid">{% for repo in site.data.github_activity.repositories limit: 4 %}{% include github-repo-card.html repo=repo %}{% endfor %}</div>
+        {% include github-sync-note.html %}
+      </div>
+      {% endif %}
     </div>
   </section>
 

@@ -1,0 +1,5 @@
+{% if site.data.github_activity.synced_at %}
+<p class="github-sync-note">Public GitHub data · Last synchronized <time datetime="{{ site.data.github_activity.synced_at | escape }}">{{ site.data.github_activity.synced_at | date: "%b %d, %Y %H:%M" }} UTC</time> · Scheduled every 6 hours</p>
+{% else %}
+<p class="github-sync-note">The public activity snapshot is not available in this local build. Follow the GitHub links for current activity.</p>
+{% endif %}
