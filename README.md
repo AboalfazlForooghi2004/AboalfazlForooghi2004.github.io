@@ -1,4 +1,4 @@
-# Portfolio Redesign — Abolfazl Foroughi
+# Engineering Portfolio — Abolfazl Foroughi
 
 A professional engineering portfolio and technical blog for a Network Engineer specializing in Linux networking, SDN, network virtualization, and network automation.
 
@@ -7,7 +7,7 @@ A professional engineering portfolio and technical blog for a Network Engineer s
 - **Jekyll 4.x** — static site generator
 - **Rouge** — build-time syntax highlighting (no client-side Prism.js)
 - **Vanilla JavaScript** — no frameworks, no jQuery
-- **CSS Custom Properties** — single-file design system (`assets/css/main.css`)
+- **CSS Custom Properties** — base design system (`assets/css/main.css`) and editorial portfolio layer (`assets/css/portfolio.css`)
 - **GitHub Pages** — automatic deployment on push to `main`
 
 ## Local Development
@@ -66,8 +66,11 @@ The deployment workflow is defined in `.github/workflows/pages.yml`.
 
 ## Updating Projects
 
-1. Edit `_data/projects.yml` to add or modify project data.
-2. Create or update case study pages under `projects/`.
+The home page links to the live public GitHub repository list, so new repositories require no site edit. Curated project cards remain editorial selections.
+
+1. Edit `_data/projects.yml` for curated public work and case studies. Confirm repository visibility before publishing a link; omit links to private projects.
+2. Create or update case study pages under `projects/` when there is a detailed write-up.
+3. Label experimental, simulated and measured results accurately.
 
 ## Project Structure
 

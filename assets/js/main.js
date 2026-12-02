@@ -36,6 +36,10 @@
       });
     });
 
+    window.matchMedia('(min-width: 768px)').addEventListener('change', function (event) {
+      if (event.matches && navMenu.classList.contains('nav__menu--active')) closeMobileMenu();
+    });
+
     // Close on Escape key
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && navMenu.classList.contains('nav__menu--active')) {
@@ -67,13 +71,17 @@
       var targetId = this.getAttribute('href');
       if (targetId === '#' || targetId === '#main-content') return;
 
-      var target = document.querySelector(targetId);
+      var target;
+      try { target = document.getElementById(decodeURIComponent(targetId.slice(1))); }
+      catch (error) { return; }
       if (!target) return;
 
       e.preventDefault();
-      var headerHeight = document.querySelector('.header').offsetHeight || 64;
+      var header = document.querySelector('.header');
+      var headerHeight = header ? header.offsetHeight : 64;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 8;
 
+      if (window.location.hash !== targetId) window.history.pushState(null, '', targetId);
       window.scrollTo({
         top: targetPosition,
         behavior: prefersReducedMotion ? 'auto' : 'smooth'
@@ -148,8 +156,8 @@
     document.body.appendChild(textarea);
     textarea.select();
     try {
-      document.execCommand('copy');
-      showToast('Copied \u2713');
+      var copied = document.execCommand('copy');
+      showToast(copied ? 'Copied \u2713' : 'Copy failed');
     } catch (e) {
       showToast('Copy failed');
     }

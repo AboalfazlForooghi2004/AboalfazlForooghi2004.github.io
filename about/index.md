@@ -1,90 +1,31 @@
 ---
 layout: page
 title: "About"
-description: "About Abolfazl Foroughi — Network Engineer interested in Linux networking, SDN, network virtualization, and automation."
+description: "Abolfazl Foroughi — network and systems engineering, Linux networking, programmable infrastructure and automation."
 permalink: /about/
 ---
 
 <div class="project-page">
-
-  <h1 class="case-study__title">About</h1>
-
+  <p class="portfolio-kicker">ABOUT</p>
+  <h1 class="portfolio-page-title">Abolfazl Foroughi.</h1>
   <div class="case-study__section">
-    <h2 class="case-study__section-title">Professional Background</h2>
-    <p>
-      I'm a Network Engineer with hands-on experience designing, implementing, and
-      supporting network infrastructure. My work spans enterprise networking with
-      Cisco and MikroTik equipment — routing, switching, firewalls, VPNs — and
-      increasingly focuses on Linux-based networking, network virtualization, and
-      automation.
-    </p>
-    <p>
-      I work with traditional routing and switching protocols, but my primary interest
-      is in using Linux as a networking platform: VRF for routing isolation, network
-      namespaces for stack virtualization, Open vSwitch for software-defined switching,
-      nftables for policy enforcement, and FRRouting for BGP and dynamic routing
-      on Linux hosts.
-    </p>
+    <h2 class="case-study__section-title">Background</h2>
+    <p>I'm a Network &amp; Systems Engineer with hands-on experience supporting and implementing enterprise infrastructure, including routing, switching, firewalls, VPNs and monitoring with Cisco and MikroTik equipment. My interests extend into Linux as a networking platform and programmable infrastructure.</p>
+    <p>I like understanding how packet forwarding, isolation and policy interact across physical networks, Linux hosts and cloud-native systems.</p>
   </div>
-
   <div class="case-study__section">
-    <h2 class="case-study__section-title">Technical Interests</h2>
+    <h2 class="case-study__section-title">What I work with</h2>
     <ul class="case-study__list">
-      <li>Linux networking: VRF, network namespaces, nftables, policy-based routing, traffic control</li>
-      <li>Software-defined networking: Open vSwitch, virtual switching, tenant isolation, VLAN architecture</li>
-      <li>Routing protocols: BGP with FRRouting, multi-path routing, route maps and filtering</li>
-      <li>Network automation: Python scripting for device configuration, Ansible for infrastructure as code</li>
-      <li>Network monitoring: Flask-based dashboards, NetFlow analysis, FortiGate log ingestion</li>
-      <li>Infrastructure: Docker/Podman, Linux server hardening, DNS/DHCP services</li>
+      <li>Linux networking: namespaces, VRF, routing, nftables, traffic control and Open vSwitch.</li>
+      <li>Routing and virtualization: BGP, FRRouting, VLANs, EVPN/VXLAN and multi-tenant isolation.</li>
+      <li>Programmable infrastructure: SDN, Kubernetes networking, cloud networks and eBPF.</li>
+      <li>Automation and reliability: Python, Go, Bash, infrastructure as code, monitoring and verification.</li>
     </ul>
   </div>
-
   <div class="case-study__section">
-    <h2 class="case-study__section-title">Engineering Philosophy</h2>
-    <p>
-      I believe in understanding how things work at the packet level, not just at the
-      configuration level. Building network virtualization labs on Linux has taught me
-      more about routing, isolation, and policy enforcement than any documentation
-      alone could. I value reproducible experiments, honest documentation of what works
-      and what doesn't, and sharing knowledge through clear technical writing.
-    </p>
-    <p>
-      I distinguish clearly between what I've implemented and tested, what I'm actively
-      learning, and what I'm interested in exploring. I don't claim expertise I don't
-      have, and I treat every lab experiment as an opportunity to understand a system
-      more deeply.
-    </p>
+    <h2 class="case-study__section-title">How I learn and build</h2>
+    <p>I use labs, reproducible experiments and open-source projects to explore systems. I distinguish operational experience from experimental work, and model-generated results from measurements. I prefer small changes, explicit assumptions and clear rollback paths.</p>
+    <p>Beyond networking, I explore distributed systems and applied AI for practical engineering workflows.</p>
+    <div class="portfolio-actions"><a href="{{ '/projects/' | relative_url }}" class="btn btn--primary">Explore my work</a><a href="{{ '/#contact' | relative_url }}" class="btn btn--ghost">Get in touch</a></div>
   </div>
-
-  <div class="case-study__section">
-    <h2 class="case-study__section-title">Learning Journey</h2>
-    <ul class="case-study__list">
-      <li>Practical experience: Enterprise networking with Cisco and MikroTik — routing, switching, firewalls, VPN, monitoring</li>
-      <li>Active learning: Linux VRF, network namespaces, Open vSwitch, nftables, policy-based routing, BGP with FRRouting</li>
-      <li>Ongoing exploration: SDN architecture, network virtualization patterns, multi-tenant isolation, network automation with Ansible</li>
-      <li>Open source engagement: Contributed documentation improvements to the FRRouting project</li>
-    </ul>
-  </div>
-
-  <div class="case-study__section">
-    <h2 class="case-study__section-title">Relevant Technologies</h2>
-    <div class="card__tags">
-      <span class="tech-tag" style="--tech-color: #f5c518">Linux/Ubuntu</span>
-      <span class="tech-tag" style="--tech-color: #3776ab">Python</span>
-      <span class="tech-tag" style="--tech-color: #1a1a1a">Ansible</span>
-      <span class="tech-tag" style="--tech-color: #1ba0d7">Cisco</span>
-      <span class="tech-tag" style="--tech-color: #ee2928">Fortinet/FortiGate</span>
-      <span class="tech-tag" style="--tech-color: #e63946">MikroTik</span>
-      <span class="tech-tag" style="--tech-color: #f59e0b">FRRouting</span>
-      <span class="tech-tag" style="--tech-color: #0ea5e9">Open vSwitch</span>
-      <span class="tech-tag" style="--tech-color: #8b5cf6">Linux VRF</span>
-      <span class="tech-tag" style="--tech-color: #10b981">Network Namespaces</span>
-      <span class="tech-tag" style="--tech-color: #ef4444">nftables</span>
-      <span class="tech-tag" style="--tech-color: #0ea5e9">BGP</span>
-      <span class="tech-tag" style="--tech-color: #005eb8">OpenSearch</span>
-      <span class="tech-tag" style="--tech-color: #1a1a1a">Flask</span>
-      <span class="tech-tag" style="--tech-color: #3776ab">Git/GitHub</span>
-    </div>
-  </div>
-
 </div>
