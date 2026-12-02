@@ -8,7 +8,7 @@ permalink: /about/
 <div class="project-page">
   <p class="portfolio-kicker">ABOUT</p>
   <h1 class="portfolio-page-title">Abolfazl Foroughi.</h1>
-  <div class="about-intro"><div><p class="portfolio-lead">Network &amp; Systems Engineer</p><p class="portfolio-muted">Linux, programmable infrastructure and evidence-driven engineering.</p><div class="portfolio-actions"><a href="https://github.com/AboalfazlForooghi2004" class="btn btn--ghost">GitHub ↗</a><a href="https://www.linkedin.com/in/abolfazl-foroughi-85119a22a" class="btn btn--ghost">LinkedIn ↗</a></div></div><img src="{{ '/assets/images/me.png' | relative_url }}" alt="Abolfazl Foroughi" loading="lazy" decoding="async"></div>
+  <div class="about-intro"><div><p class="portfolio-lead">Network &amp; Systems Engineer</p><p class="portfolio-muted">Linux, programmable infrastructure and evidence-driven engineering.</p><div class="portfolio-actions"><a href="https://github.com/AboalfazlForooghi2004" class="btn btn--ghost">GitHub ↗</a><a href="https://www.linkedin.com/in/abolfazl-foroughi-85119a22a" class="btn btn--ghost">LinkedIn ↗</a></div></div><img src="{{ '/assets/images/abolfazl-headshot.webp' | relative_url }}" width="480" height="480" alt="Abolfazl Foroughi" loading="lazy" decoding="async"></div>
   <nav class="jump-links" aria-label="On this page"><a href="#background">Background</a><a href="#expertise">Expertise</a><a href="#approach">Approach</a></nav>
   <div class="case-study__section">
     <h2 id="background" class="case-study__section-title">Background</h2>

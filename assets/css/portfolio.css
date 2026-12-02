@@ -198,3 +198,7 @@ pre code { overflow-wrap:normal !important; }
 html[lang="fa"] .header,html[lang="fa"] .footer { direction:ltr; }
 @media (min-width:961px) and (max-width:1100px) { .brand-name { display:none; } .nav { gap:.75rem; } }
 @media (max-width:370px) { .brand-name { display:none; } }
+
+/* Approved portrait assets */
+.portfolio-portrait img { aspect-ratio: 4 / 5; object-position: center 20%; }
+@media (max-width: 767px) { .portfolio-portrait img { aspect-ratio: 4 / 5; max-height: 480px; object-position: center 16%; } }

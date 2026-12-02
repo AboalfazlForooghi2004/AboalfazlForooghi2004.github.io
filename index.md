@@ -20,7 +20,7 @@ permalink: /
         </div>
       </div>
       <figure class="portfolio-portrait">
-        <img src="{{ '/assets/images/me-big.png' | relative_url }}" alt="Abolfazl Foroughi" fetchpriority="high" decoding="async">
+        <img src="{{ '/assets/images/abolfazl-hero.webp' | relative_url }}" width="900" height="1125" alt="Abolfazl Foroughi" fetchpriority="high" decoding="async">
         <figcaption><span>LINUX / NETWORKING / AUTOMATION</span><span>AF</span></figcaption>
       </figure>
     </div>
