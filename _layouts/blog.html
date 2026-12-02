@@ -1,21 +1,31 @@
 ---
 layout: default
 ---
-<div class="container project-page">
-  <p class="portfolio-kicker">WRITING</p>
-  <h1 class="portfolio-page-title">Technical notes.</h1>
-  <p class="portfolio-muted portfolio-intro">Notes on networking, systems, automation, and the details beneath infrastructure abstractions.</p>
+<div class="container project-page portfolio-blog" data-filter-root>
+  <p class="portfolio-kicker">WRITING / TECHNICAL NOTES</p>
+  <h1 class="portfolio-page-title">Notes from the lab.</h1>
+  <p class="portfolio-muted portfolio-intro">Networking, systems, automation and the details beneath infrastructure abstractions.</p>
+  <div class="portfolio-actions"><a class="btn btn--ghost" href="{{ '/feed.xml' | relative_url }}">RSS feed ↗</a></div>
   {% if site.posts.size > 0 %}
-  <div class="articles-grid">
-    {% for post in site.posts %}
-    {% include article-card.html %}
-    {% endfor %}
+  <div class="filter-panel" data-filter-controls hidden>
+    <div><label for="articleSearch">Search articles</label><input id="articleSearch" type="search" data-filter-search placeholder="Search title, topic or tag…"></div>
+    <button class="btn btn--ghost filter-reset" type="button" data-filter-reset>Reset</button>
+    <p class="filter-count" data-filter-count role="status"></p>
   </div>
+  <p data-filter-empty hidden class="card">No matching articles. Try a different topic.</p>
+  <section class="portfolio-subsection" data-filter-group="article" aria-label="Published articles">
+    <div class="articles-grid">
+      {% for post in site.posts %}
+      {% include article-card.html %}
+      {% endfor %}
+    </div>
+  </section>
   {% else %}
-  <div class="card">
-    <h2 class="card__title">No published articles yet</h2>
-    <p class="card__text">Until articles are published, the project case studies and public repositories contain technical documentation and experiments.</p>
-    <div class="portfolio-actions"><a href="{{ '/projects/' | relative_url }}" class="btn btn--ghost">Explore projects →</a></div>
-  </div>
+  <section class="blog-empty">
+    <p class="portfolio-kicker">FIELD NOTES / IN DEVELOPMENT</p>
+    <h2>No published articles yet.</h2>
+    <p>In the meantime, the case studies and public repositories contain documented experiments and technical work.</p>
+    <div class="portfolio-actions"><a href="{{ '/projects/' | relative_url }}" class="btn btn--primary">Explore projects</a><a href="https://github.com/AboalfazlForooghi2004?tab=repositories&amp;sort=updated" class="btn btn--ghost">Latest repositories ↗</a></div>
+  </section>
   {% endif %}
 </div>

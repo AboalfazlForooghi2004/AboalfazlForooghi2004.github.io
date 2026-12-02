@@ -14,7 +14,6 @@
      ======================================================================== */
   var navToggle = document.getElementById('navToggle');
   var navMenu = document.getElementById('navMenu');
-  var body = document.body;
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', function () {
@@ -36,7 +35,7 @@
       });
     });
 
-    window.matchMedia('(min-width: 768px)').addEventListener('change', function (event) {
+    window.matchMedia('(min-width: 961px)').addEventListener('change', function (event) {
       if (event.matches && navMenu.classList.contains('nav__menu--active')) closeMobileMenu();
     });
 
@@ -53,14 +52,14 @@
     navMenu.classList.add('nav__menu--active');
     navToggle.classList.add('nav__toggle--active');
     navToggle.setAttribute('aria-expanded', 'true');
-    body.style.overflow = 'hidden';
+    navToggle.setAttribute('aria-label', 'Close navigation menu');
   }
 
   function closeMobileMenu() {
     navMenu.classList.remove('nav__menu--active');
     navToggle.classList.remove('nav__toggle--active');
     navToggle.setAttribute('aria-expanded', 'false');
-    body.style.overflow = '';
+    navToggle.setAttribute('aria-label', 'Open navigation menu');
   }
 
   /* ========================================================================
@@ -69,7 +68,7 @@
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
       var targetId = this.getAttribute('href');
-      if (targetId === '#' || targetId === '#main-content') return;
+      if (targetId === '#') return;
 
       var target;
       try { target = document.getElementById(decodeURIComponent(targetId.slice(1))); }
@@ -88,10 +87,11 @@
       });
 
       // Set focus for keyboard users
-      target.setAttribute('tabindex', '-1');
+      var hadTabindex = target.hasAttribute('tabindex');
+      if (!hadTabindex) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
       target.addEventListener('blur', function () {
-        target.removeAttribute('tabindex');
+        if (!hadTabindex) target.removeAttribute('tabindex');
       }, { once: true });
     });
   });

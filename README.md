@@ -115,3 +115,10 @@ The home page links to the live public GitHub repository list, so new repositori
 - **Typography:** System sans-serif + JetBrains Mono for code
 - **Spacing:** 8px base unit
 - **Animations:** Restrained, prefers-reduced-motion respected
+
+## Interface behavior
+
+- The design follows the operating-system light/dark preference by default. A manual theme choice is saved locally in the browser.
+- Projects support client-side text and type filtering; the blog supports search when posts exist. All content remains accessible without JavaScript.
+- Case studies and articles use heading-based navigation and preserve existing permalinks. No external frontend dependency was added.
+- Public GitHub repository lists stay linked rather than copied. Curated project entries remain manual.

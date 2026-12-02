@@ -23,12 +23,13 @@ permalink: /
         <figcaption><span>LINUX / NETWORKING / AUTOMATION</span><span>AF</span></figcaption>
       </figure>
     </div>
+    <div class="container"><nav class="jump-links home-jumps" aria-label="On this page"><a href="#expertise">Expertise</a><a href="#projects">Work</a><a href="#approach">Approach</a><a href="#articles">Writing</a><a href="#contact">Contact</a></nav></div>
   </section>
 
   <section class="portfolio-section" id="expertise" aria-labelledby="focus-title">
     <div class="container">
       <p class="portfolio-kicker">01 / FOCUS</p>
-      <h2 id="focus-title">Engineering across layers.</h2>
+      <h2 id="focus-title">Engineering across layers.</h2><p class="portfolio-muted">From the control plane to the data plane, with automation and evidence at every layer.</p>
       <div class="portfolio-focus">
         <article><span>01</span><h3>Network systems</h3><p>Routing, switching, Linux networking, VRFs, BGP, EVPN/VXLAN and packet-level troubleshooting.</p></article>
         <article><span>02</span><h3>Programmable infrastructure</h3><p>SDN, network virtualization, cloud networking, Kubernetes and eBPF datapaths.</p></article>

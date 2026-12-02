@@ -85,6 +85,17 @@
   {% endif %}
 
   <meta name="theme-color" content="#0f0f0f" />
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml" />
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   {% feed_meta %}
 
   <!-- Stylesheet: standard blocking link to prevent FOUC -->
@@ -96,7 +107,7 @@
 
   {% include header.html %}
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     {{ content }}
   </main>
 
@@ -105,5 +116,6 @@
   <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
 
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/portfolio.js' | relative_url }}" defer></script>
 </body>
 </html>
