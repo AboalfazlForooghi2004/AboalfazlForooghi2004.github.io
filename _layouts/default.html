@@ -139,5 +139,8 @@
 
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/portfolio.js' | relative_url }}" defer></script>
+  {% if jekyll.environment == 'production' %}
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8d1becc6dc144e10ae0ea9b23b4cae91"}'></script><!-- End Cloudflare Web Analytics -->
+  {% endif %}
 </body>
 </html>
