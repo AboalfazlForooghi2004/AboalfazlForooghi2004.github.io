@@ -1,52 +1,31 @@
 ---
 layout: default
 ---
-<div class="container" style="padding-top: var(--space-12);">
-  <h1 class="section__heading">Blog</h1>
-  <p class="section__subtitle">Technical articles on Linux networking, SDN, network virtualization, routing, and automation.</p>
-
+<div class="container project-page portfolio-blog" data-filter-root>
+  <p class="portfolio-kicker">WRITING / TECHNICAL NOTES</p>
+  <h1 class="portfolio-page-title">Notes from the lab.</h1>
+  <p class="portfolio-muted portfolio-intro">Networking, systems, automation and the details beneath infrastructure abstractions.</p>
+  <div class="portfolio-actions"><a class="btn btn--ghost" href="{{ '/feed.xml' | relative_url }}">RSS feed ↗</a></div>
   {% if site.posts.size > 0 %}
-
-  <!-- Featured articles -->
-  {% assign featured_posts = site.posts | where: "featured", true %}
-  {% if featured_posts.size > 0 %}
-  <h2 class="case-study__section-title">Featured</h2>
-  <div class="articles-grid" style="margin-bottom: var(--space-8);">
-    {% for post in featured_posts limit: 2 %}
-    {% include article-card.html %}
-    {% endfor %}
+  <div class="filter-panel" data-filter-controls hidden>
+    <div><label for="articleSearch">Search articles</label><input id="articleSearch" type="search" data-filter-search placeholder="Search title, topic or tag…"></div>
+    <button class="btn btn--ghost filter-reset" type="button" data-filter-reset>Reset</button>
+    <p class="filter-count" data-filter-count role="status"></p>
   </div>
-  {% endif %}
-
-  <!-- All articles -->
-  <h2 class="case-study__section-title">All Articles</h2>
-  <div class="articles-grid">
-    {% for post in site.posts %}
-    {% include article-card.html %}
-    {% endfor %}
-  </div>
-
+  <p data-filter-empty hidden class="card">No matching articles. Try a different topic.</p>
+  <section class="portfolio-subsection" data-filter-group="article" aria-label="Published articles">
+    <div class="articles-grid">
+      {% for post in site.posts %}
+      {% include article-card.html %}
+      {% endfor %}
+    </div>
+  </section>
   {% else %}
-
-  <!-- Empty state -->
-  <div class="card article-empty-state">
-    <h3 style="font-size: var(--text-xl); font-weight: var(--font-semibold); margin-bottom: var(--space-3);">Technical articles coming soon</h3>
-    <p class="card__text">
-      I'm currently writing about Linux VRF, BGP on Linux with FRRouting, network
-      virtualization architecture, and building a network monitoring dashboard.
-      Articles will be published here as they are completed.
-    </p>
-    <p class="text-muted" style="margin-top: var(--space-3); margin-bottom: var(--space-2);">Topics in progress:</p>
-    <ul class="article-topics">
-      <li>Understanding Linux VRF for Multi-Tenant Network Isolation</li>
-      <li>BGP Established Does Not Mean Traffic Is Forwarding</li>
-      <li>Network Namespaces Explained</li>
-      <li>Getting Started with Ansible for Network Engineers</li>
-      <li>Policy-Based Routing on Linux</li>
-      <li>Building a Network Monitoring Dashboard</li>
-      <li>My First Contribution to FRRouting</li>
-    </ul>
-  </div>
-
+  <section class="blog-empty">
+    <p class="portfolio-kicker">FIELD NOTES / IN DEVELOPMENT</p>
+    <h2>No published articles yet.</h2>
+    <p>In the meantime, the case studies and public repositories contain documented experiments and technical work.</p>
+    <div class="portfolio-actions"><a href="{{ '/projects/' | relative_url }}" class="btn btn--primary">Explore projects</a><a href="https://github.com/AboalfazlForooghi2004?tab=repositories&amp;sort=updated" class="btn btn--ghost">Latest repositories ↗</a></div>
+  </section>
   {% endif %}
 </div>

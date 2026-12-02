@@ -1,6 +1,15 @@
 ---
 layout: default
 ---
-<div class="container container--narrow">
+<div class="container container--narrow page-shell">
+  {% if page.url contains '/projects/' and page.url != '/projects/' %}
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="{{ '/projects/' | relative_url }}">Projects</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title | escape }}</span></nav>
+  <div class="case-reading">
+    <nav class="article-toc case-toc" data-toc aria-label="On this page" hidden><h2>On this page</h2><ol></ol></nav>
+    <div class="case-content" data-toc-content>{{ content }}</div>
+  </div>
+  <div class="portfolio-actions"><a href="{{ '/projects/' | relative_url }}" class="btn btn--ghost">← All projects</a></div>
+  {% else %}
   {{ content }}
+  {% endif %}
 </div>

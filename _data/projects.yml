@@ -52,7 +52,7 @@ featured:
     status: "Work in Progress"
     featured: true
     case_study_url: "/projects/netwatch/"
-    repo_url: "https://github.com/AboalfazlForooghi2004/NetWatch"
+    repo_url:
     technologies:
       - name: "Flask"
         color: "#1a1a1a"
@@ -113,3 +113,18 @@ labs:
       - "nftables rule chains for stateful packet filtering"
       - "VRF-based routing table separation on a single Linux host"
       - "Policy-Based Routing with ip rule and ip route"
+
+# Selected public repositories only. Verify visibility before adding links.
+public_work:
+  - title: "netproof"
+    area: "Formal verification"
+    description: "Read-only AWS VPC and Kubernetes NetworkPolicy reachability analysis using Z3, with Terraform import and explicit handling of unknown results."
+    repo_url: "https://github.com/AboalfazlForooghi2004/netproof"
+  - title: "MTDP-Bench"
+    area: "Datapath research"
+    description: "Reproducible benchmark harness for eBPF and traditional Kubernetes datapaths. Published repository results are model-generated, not physical-cluster measurements."
+    repo_url: "https://github.com/AboalfazlForooghi2004/mtdp-bench"
+  - title: "Network Engineering Skills"
+    area: "AI-assisted operations"
+    description: "Safety-first AI guidance for Linux, Cisco, cloud networking, incident triage and reviewable automation."
+    repo_url: "https://github.com/AboalfazlForooghi2004/network-engineering-skills"

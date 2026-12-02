@@ -1,4 +1,4 @@
-# Portfolio Redesign — Abolfazl Foroughi
+# Engineering Portfolio — Abolfazl Foroughi
 
 A professional engineering portfolio and technical blog for a Network Engineer specializing in Linux networking, SDN, network virtualization, and network automation.
 
@@ -7,7 +7,7 @@ A professional engineering portfolio and technical blog for a Network Engineer s
 - **Jekyll 4.x** — static site generator
 - **Rouge** — build-time syntax highlighting (no client-side Prism.js)
 - **Vanilla JavaScript** — no frameworks, no jQuery
-- **CSS Custom Properties** — single-file design system (`assets/css/main.css`)
+- **CSS Custom Properties** — base design system (`assets/css/main.css`) and editorial portfolio layer (`assets/css/portfolio.css`)
 - **GitHub Pages** — automatic deployment on push to `main`
 
 ## Local Development
@@ -66,8 +66,11 @@ The deployment workflow is defined in `.github/workflows/pages.yml`.
 
 ## Updating Projects
 
-1. Edit `_data/projects.yml` to add or modify project data.
-2. Create or update case study pages under `projects/`.
+The home page links to the live public GitHub repository list, so new repositories require no site edit. Curated project cards remain editorial selections.
+
+1. Edit `_data/projects.yml` for curated public work and case studies. Confirm repository visibility before publishing a link; omit links to private projects.
+2. Create or update case study pages under `projects/` when there is a detailed write-up.
+3. Label experimental, simulated and measured results accurately.
 
 ## Project Structure
 
@@ -112,3 +115,10 @@ The deployment workflow is defined in `.github/workflows/pages.yml`.
 - **Typography:** System sans-serif + JetBrains Mono for code
 - **Spacing:** 8px base unit
 - **Animations:** Restrained, prefers-reduced-motion respected
+
+## Interface behavior
+
+- The design follows the operating-system light/dark preference by default. A manual theme choice is saved locally in the browser.
+- Projects support client-side text and type filtering; the blog supports search when posts exist. All content remains accessible without JavaScript.
+- Case studies and articles use heading-based navigation and preserve existing permalinks. No external frontend dependency was added.
+- Public GitHub repository lists stay linked rather than copied. Curated project entries remain manual.

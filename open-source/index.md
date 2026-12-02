@@ -1,35 +1,26 @@
 ---
 layout: page
-title: "Open Source Contributions"
-description: "Open source contributions including a documentation fix to the FRRouting project."
+title: "Open Source"
+description: "Open-source engineering contributions and public infrastructure tools."
 permalink: /open-source/
 ---
 
-<div class="project-page">
-
-  <h2 class="section__heading">Open Source Contributions</h2>
-
-  <div class="card">
-    <div class="case-study__badges">
-      <span class="badge badge--opensource">Open Source</span>
-      <span class="badge badge--status-implemented">Documentation Fix</span>
+<div class="project-page portfolio-catalog">
+  <p class="portfolio-kicker">OPEN SOURCE / CONTRIBUTIONS</p>
+  <h1 class="portfolio-page-title">Build in the open.</h1>
+  <p class="portfolio-muted">Public tools, experiments and contributions to the infrastructure ecosystem.</p>
+  <div class="portfolio-actions"><a href="https://github.com/AboalfazlForooghi2004" class="btn btn--primary">GitHub profile ↗</a><a href="https://github.com/pulls?q=is%3Apr+author%3AAboalfazlForooghi2004" class="btn btn--ghost">Public pull requests ↗</a></div>
+  <section class="portfolio-subsection" aria-labelledby="upstream">
+    <h2 id="upstream">Upstream contributions</h2>
+    <div class="repository-grid">
+      <a class="repository-card" href="https://github.com/FRRouting/frr/pull/23650"><div><span class="portfolio-label">Documentation / Pull request</span><h3>FRRouting</h3><p>Documentation improvement for the open-source routing protocol suite. View the original discussion and status on GitHub.</p></div><span aria-hidden="true">↗</span></a>
     </div>
-    <h3 style="font-size: var(--text-xl); font-weight: var(--font-semibold); margin: var(--space-2) 0;">FRRouting</h3>
-    <p class="card__text">
-      Contributed a documentation improvement to the FRRouting project — an open-source
-      routing protocol suite for Linux and Unix platforms. The pull request addresses
-      documentation clarity and accuracy, making it easier for new contributors and
-      network engineers to understand FRRouting's configuration and capabilities.
-    </p>
-    <p class="card__text" style="margin-bottom: var(--space-4);">
-      FRRouting (FRR) is a free and open source routing protocol suite for Linux and
-      Unix platforms. It implements BGP, OSPF, RIP, IS-IS, PIM, and other protocols,
-      and is used in production networks and lab environments worldwide.
-    </p>
-    <a href="https://github.com/FRRouting/frr/pull/23650" target="_blank" rel="noopener noreferrer" class="btn btn--primary" aria-label="View pull request on GitHub (opens in new tab)">
-      View Pull Request
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-    </a>
-  </div>
-
+  </section>
+  <section class="portfolio-subsection" aria-labelledby="public-tools">
+    <h2 id="public-tools">Public engineering work</h2>
+    <div class="portfolio-links">
+      <a href="{{ '/projects/' | relative_url }}"><div><h3>Selected projects &amp; research</h3><p>Documented scope, tooling and technical experiments.</p></div><span aria-hidden="true">→</span></a>
+      <a href="https://github.com/AboalfazlForooghi2004?tab=repositories&amp;sort=updated"><div><h3>All public repositories</h3><p>The latest work directly from GitHub.</p></div><span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </div>

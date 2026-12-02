@@ -1,18 +1,19 @@
 <header class="header">
   <nav class="nav" id="mainNav" aria-label="Main navigation">
-    <a href="/" class="nav__logo">Abolfazl Foroughi</a>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <a href="{{ '/' | relative_url }}" class="nav__logo"><span class="brand-mark" aria-hidden="true">AF<span>.</span></span><span class="brand-name">Abolfazl Foroughi</span></a>
     <ul class="nav__menu" id="navMenu">
-      <li><a href="/" class="nav__link{% if page.url == '/' %} nav__link--active{% endif %}">Home</a></li>
-      <li><a href="/projects/" class="nav__link{% if page.url contains '/projects/' %} nav__link--active{% endif %}">Projects</a></li>
-      <li><a href="/blog/" class="nav__link{% if page.url contains '/blog/' %} nav__link--active{% endif %}">Blog</a></li>
-      <li><a href="/open-source/" class="nav__link{% if page.url contains '/open-source/' %} nav__link--active{% endif %}">Open Source</a></li>
-      <li><a href="/about/" class="nav__link{% if page.url contains '/about/' %} nav__link--active{% endif %}">About</a></li>
-      <li><a href="/#contact" class="nav__link">Contact</a></li>
+      {% assign nav_items = "Home|/;Projects|/projects/;Blog|/blog/;Open Source|/open-source/;About|/about/" | split: ";" %}
+      {% for item in nav_items %}
+      {% assign parts = item | split: "|" %}
+      {% assign active = false %}
+      {% if parts[1] == "/" %}{% if page.url == "/" %}{% assign active = true %}{% endif %}{% elsif page.url contains parts[1] %}{% assign active = true %}{% endif %}
+      <li><a href="{{ parts[1] | relative_url }}" class="nav__link{% if active %} nav__link--active{% endif %}"{% if active %}{% if page.url == parts[1] %} aria-current="page"{% else %} aria-current="location"{% endif %}{% endif %}>{{ parts[0] }}</a></li>
+      {% endfor %}
+      <li><a href="{{ '/#contact' | relative_url }}" class="nav__link">Contact</a></li>
     </ul>
+    <div class="nav-tools">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" hidden><span aria-hidden="true" id="themeIcon">◐</span><span class="theme-label" id="themeLabel">Theme</span></button>
+      <button class="nav__toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+    </div>
   </nav>
 </header>

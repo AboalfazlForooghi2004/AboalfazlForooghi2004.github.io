@@ -2,7 +2,8 @@
 layout: default
 ---
 <article class="post" style="padding-top: var(--space-12);">
-  <div class="container container--article">
+  <div class="container article-shell">
+    <a class="back-link" href="{{ '/blog/' | relative_url }}">← All articles</a>
 
     <!-- Article header -->
     <header class="post__header">
@@ -11,11 +12,11 @@ layout: default
         {% if page.reading_time %}<span>·</span><span>{{ page.reading_time }} min read</span>{% endif %}
         {% if page.category %}<span>·</span><span class="badge badge--featured">{{ page.category }}</span>{% endif %}
       </div>
-      <h1 class="post__title">{{ page.title }}</h1>
+      <h1 class="post__title">{{ page.title | escape }}</h1>
       {% if page.tags %}
       <div class="post__tags">
         {% for tag in page.tags %}
-        <a href="/blog/tags/{{ tag | slugify }}/" class="tag">{{ tag }}</a>
+        <span class="tag">{{ tag | escape }}</span>
         {% endfor %}
       </div>
       {% endif %}
@@ -23,10 +24,9 @@ layout: default
 
     <!-- Article content with TOC sidebar -->
     <div class="post__layout">
-      {% assign toc_content = content %}
-      {% include toc.html html=content %}
+      {% if page.toc != false %}<nav class="article-toc" data-toc aria-label="On this page" hidden><h2>On this page</h2><ol></ol></nav>{% endif %}
 
-      <div class="post__content">
+      <div class="post__content" data-toc-content>
         {{ content }}
       </div>
     </div>
