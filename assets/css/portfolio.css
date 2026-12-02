@@ -202,3 +202,20 @@ html[lang="fa"] .header,html[lang="fa"] .footer { direction:ltr; }
 /* Approved portrait assets */
 .portfolio-portrait img { aspect-ratio: 4 / 5; object-position: center 20%; }
 @media (max-width: 767px) { .portfolio-portrait img { aspect-ratio: 4 / 5; max-height: 480px; object-position: center 16%; } }
+
+/* Homepage: theme-aware conceptual network architecture. */
+.network-hero { margin: 0; min-width: 0; border: 1px solid var(--border-primary); border-radius: 12px; overflow: hidden; background: var(--bg-secondary); box-shadow: 0 12px 35px rgba(0,0,0,.12); }
+.network-hero__diagram { display: block; width: 100%; height: auto; }
+.network-hero figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--border-primary); padding: 1rem; font: .7rem/1.5 var(--font-mono); color: var(--text-muted); }
+.network-hero .net-background { fill: var(--bg-primary); }
+.network-hero .net-grid-line { stroke: var(--border-primary); stroke-width: .5; opacity: .4; }
+.network-hero .net-mono { font-family: var(--font-mono); }
+.network-hero .net-primary { fill: var(--text-primary); }
+.network-hero .net-muted { fill: var(--text-muted); }
+.network-hero .net-accent, .network-hero .net-arrow-head { fill: var(--accent-primary); }
+.network-hero .net-box { fill: var(--bg-secondary); stroke: var(--border-primary); stroke-width: 1; }
+.network-hero .net-inner { fill: var(--bg-primary); stroke: var(--border-primary); stroke-width: 1; }
+.network-hero .net-focus { fill: var(--bg-tertiary); stroke: var(--accent-primary); stroke-width: 1.3; }
+.network-hero .net-flow { fill: none; stroke: var(--accent-primary); stroke-width: 1.5; stroke-linejoin: round; }
+.network-hero .net-control { fill: none; stroke: var(--text-muted); stroke-width: 1.3; stroke-dasharray: 4 4; }
+@media (max-width: 900px) { .network-hero { width: 100%; max-width: 28rem; } }

@@ -19,9 +19,9 @@ permalink: /
           <a href="https://github.com/AboalfazlForooghi2004?tab=repositories&amp;sort=updated" class="btn btn--ghost">GitHub repositories ↗</a>
         </div>
       </div>
-      <figure class="portfolio-portrait">
-        <img src="{{ '/assets/images/abolfazl-hero.webp' | relative_url }}" width="900" height="1125" alt="Abolfazl Foroughi" fetchpriority="high" decoding="async">
-        <figcaption><span>LINUX / NETWORKING / AUTOMATION</span><span>AF</span></figcaption>
+      <figure class="network-hero">
+        {% include network-hero.html %}
+        <figcaption><span>LINUX / NETWORKING / AUTOMATION</span><span>01</span></figcaption>
       </figure>
     </div>
     <div class="container"><nav class="jump-links home-jumps" aria-label="On this page"><a href="#expertise">Expertise</a><a href="#projects">Work</a><a href="#approach">Approach</a><a href="#articles">Writing</a><a href="#contact">Contact</a></nav></div>
