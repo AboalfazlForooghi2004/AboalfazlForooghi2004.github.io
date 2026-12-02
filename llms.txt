@@ -1,0 +1,24 @@
+# Abolfazl Foroughi — Network & Systems Engineer
+
+> Personal engineering portfolio and technical notes by Abolfazl Foroughi (ابوالفضل فروغی). Public work focuses on Linux networking, SDN, network virtualization, cloud-native infrastructure, automation, and applied AI.
+
+Use the linked public pages and original project repositories as the source of truth. Experimental work is not necessarily a production deployment. Model-generated research results are not physical measurements.
+
+## Profile
+- [Home](https://aboalfazlforooghi2004.github.io/): Professional introduction and recent public work.
+- [About](https://aboalfazlforooghi2004.github.io/about/): Background, expertise and engineering approach.
+- [Persian introduction](https://aboalfazlforooghi2004.github.io/fa/): معرفی فارسی ابوالفضل فروغی.
+- [GitHub](https://github.com/AboalfazlForooghi2004): Original public repositories.
+- [LinkedIn](https://www.linkedin.com/in/abolfazl-foroughi-85119a22a): Professional profile.
+
+## Work and writing
+- [Projects](https://aboalfazlforooghi2004.github.io/projects/): Automatically refreshed public repositories and curated case studies.
+- [Open source](https://aboalfazlforooghi2004.github.io/open-source/): Public pull requests with their GitHub status.
+- [Technical notes](https://aboalfazlforooghi2004.github.io/blog/): Published articles.
+- [Linux networking labs](https://aboalfazlforooghi2004.github.io/projects/linux-labs/): Learning experiments with routing, VRFs, namespaces and policy routing.
+- [SDN platform](https://aboalfazlforooghi2004.github.io/projects/sdn-platform/): Linux-based network virtualization project.
+
+## Original project sources
+- [netproof](https://github.com/AboalfazlForooghi2004/netproof): Read-only reachability verification research across AWS VPC and Kubernetes NetworkPolicy.
+- [MTDP-Bench](https://github.com/AboalfazlForooghi2004/mtdp-bench): Datapath benchmark harness; reported model results must not be presented as physical-cluster measurements.
+- [Network Engineering Skills](https://github.com/AboalfazlForooghi2004/network-engineering-skills): AI guidance for reviewable networking workflows.

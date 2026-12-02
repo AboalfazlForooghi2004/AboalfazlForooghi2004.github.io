@@ -8,7 +8,7 @@
   {% assign page_summary = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 155 %}
   <meta name="description" content="{{ page_summary | escape }}" />
   <meta name="author" content="{{ site.author | escape }}" />
-  {% if page.noindex %}<meta name="robots" content="noindex, follow" />{% endif %}
+  {% if page.noindex %}<meta name="robots" content="noindex, follow" />{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />{% endif %}
 
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
   {% if page.url == "/" or page.url == "/fa/" %}

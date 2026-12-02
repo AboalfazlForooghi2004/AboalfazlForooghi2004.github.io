@@ -51,6 +51,17 @@ jobs:
         env:
           JEKYLL_ENV: production
 
+      - name: Validate sitemap and prepare search manifest
+        run: python3 _scripts/search_discovery.py prepare
+
+      - name: Upload search manifest
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-manifest
+          path: search-manifest.json
+          retention-days: 7
+
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
@@ -69,3 +80,30 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Checkout deployment source
+        uses: actions/checkout@v4
+
+      - name: Download search manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: search-manifest
+
+      - name: Restore last successful IndexNow state
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-state-
+
+      - name: Notify IndexNow after deployment
+        id: indexnow
+        continue-on-error: true
+        run: python3 _scripts/search_discovery.py submit
+
+      - name: Save IndexNow state
+        if: steps.indexnow.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
