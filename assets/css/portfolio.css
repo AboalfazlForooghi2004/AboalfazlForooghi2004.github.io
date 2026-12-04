@@ -223,3 +223,12 @@ html[lang="fa"] .header,html[lang="fa"] .footer { direction:ltr; }
 /* Imported technical notes retain their original wording and direction. */
 .telegram-note p { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: 0 1.15rem; }
 .telegram-source { border-top: 1px solid var(--border-primary); padding-top: 1rem; margin-top: 2rem; }
+
+/* One card per code sample; scroll long commands inside the card, not the page. */
+.code-block { min-width: 0; max-width: 100%; }
+.code-block > .highlighter-rouge,
+.code-block > .highlight,
+.code-block .highlight { margin: 0; padding: 0; border: 0; border-radius: 0; min-width: 0; }
+.code-block pre { margin: 0; max-width: 100%; overflow-x: auto; direction: ltr; text-align: left; white-space: pre; tab-size: 4; }
+.code-block pre code { display: block; padding: 0; background: transparent; border: 0; font-size: .875rem; white-space: pre; word-break: normal; overflow-wrap: normal; }
+.code-block__header { direction: ltr; }

@@ -174,48 +174,56 @@
   /* ========================================================================
      5. Code Block Copy Buttons (for blog articles)
      ======================================================================== */
-  // Inject copy button into each Rouge highlight block
-  document.querySelectorAll('.highlight').forEach(function (block, index) {
-    // Skip if already wrapped
-    if (block.parentElement.classList.contains('code-block')) return;
+  // Rouge nests .highlight containers (and sometimes a .highlight pre).
+  // Enhance each actual pre only once, not every matching ancestor.
+  document.querySelectorAll('.highlight pre, pre.highlight, .post__content pre, .case-content pre').forEach(function (pre) {
+    if (pre.closest('.code-block')) return;
 
-    // Create wrapper
+    var codeEl = pre.querySelector('code');
+    var block = pre;
+    // Keep Rouge's outer wrapper, including its language class, inside one card.
+    while (block.parentElement &&
+           block.parentElement.matches('.highlight, .highlighter-rouge') &&
+           block.parentElement.querySelectorAll('pre').length === 1) {
+      block = block.parentElement;
+    }
+
+    var language = '';
+    var node = codeEl || pre;
+    while (node) {
+      var match = (node.getAttribute('class') || '').match(/(?:^|\s)language-([^\s]+)/);
+      if (match) {
+        language = match[1];
+        break;
+      }
+      if (node === block) break;
+      node = node.parentElement;
+    }
+
     var wrapper = document.createElement('div');
     wrapper.className = 'code-block';
-
-    // Create header
     var header = document.createElement('div');
     header.className = 'code-block__header';
 
-    // Language label
-    var langClass = '';
-    block.querySelector('[class*="language-"]');
-    var codeEl = block.querySelector('code');
-    if (codeEl) {
-      var classMatch = codeEl.className.match(/language-(\w+)/);
-      if (classMatch) langClass = classMatch[1];
-    }
     var langLabel = document.createElement('span');
     langLabel.className = 'code-block__language';
-    langLabel.textContent = langClass || 'code';
+    langLabel.textContent = language || 'code';
     header.appendChild(langLabel);
 
-    // Copy button
     var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
     copyBtn.className = 'code-block__copy';
     copyBtn.textContent = 'Copy';
-    copyBtn.setAttribute('aria-label', 'Copy code to clipboard');
+    copyBtn.setAttribute('aria-label', 'Copy ' + (language || 'code') + ' to clipboard');
     header.appendChild(copyBtn);
 
-    // Insert wrapper before the highlight block
     block.parentNode.insertBefore(wrapper, block);
     wrapper.appendChild(header);
     wrapper.appendChild(block);
 
-    // Copy handler
     copyBtn.addEventListener('click', function () {
-      var codeText = block.textContent || '';
-      copyToClipboard(codeText);
+      // Read only the original code, never the card header or Copy label.
+      copyToClipboard((codeEl || pre).textContent || '');
       copyBtn.classList.add('code-block__copy--copied');
       copyBtn.textContent = 'Copied';
       setTimeout(function () {
