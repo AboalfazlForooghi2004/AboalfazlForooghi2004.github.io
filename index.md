@@ -103,6 +103,7 @@ permalink: /
         <a href="https://www.linkedin.com/in/abolfazl-foroughi-85119a22a" class="btn btn--ghost">LinkedIn ↗</a>
         <a href="https://github.com/AboalfazlForooghi2004" class="btn btn--ghost">GitHub ↗</a>
         <a href="https://t.me/Abolfazl_forughi" class="btn btn--ghost">Telegram ↗</a>
+        <a href="https://t.me/Foroughi_Abolfazl" class="btn btn--ghost">Technical channel ↗</a>
       </div>
     </div>
   </section>

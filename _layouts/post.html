@@ -26,8 +26,9 @@ layout: default
     <div class="post__layout">
       {% if page.toc != false %}<nav class="article-toc" data-toc aria-label="On this page" hidden><h2>On this page</h2><ol></ol></nav>{% endif %}
 
-      <div class="post__content" data-toc-content>
+      <div class="post__content" data-toc-content{% if page.lang == "fa" %} dir="rtl" lang="fa"{% endif %}>
         {{ content }}
+        {% if page.telegram_source %}<p class="telegram-source"><a href="{{ page.telegram_source | escape }}">Original post on Telegram ↗</a></p>{% endif %}
       </div>
     </div>
 

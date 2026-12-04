@@ -11,6 +11,8 @@ Use the linked public pages and original project repositories as the source of t
 - [GitHub](https://github.com/AboalfazlForooghi2004): Original public repositories.
 - [LinkedIn](https://www.linkedin.com/in/abolfazl-foroughi-85119a22a): Professional profile.
 
+- [Telegram technical channel](https://t.me/Foroughi_Abolfazl): Author's public technical updates and notes.
+
 ## Work and writing
 - [Projects](https://aboalfazlforooghi2004.github.io/projects/): Automatically refreshed public repositories and curated case studies.
 - [Open source](https://aboalfazlforooghi2004.github.io/open-source/): Public pull requests with their GitHub status.
