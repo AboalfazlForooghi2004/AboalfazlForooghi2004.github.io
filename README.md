@@ -143,15 +143,4 @@ Portraits: the optional local asset package contains the approved generated port
 
 ## Telegram technical notes
 
-The public channel is https://t.me/Foroughi_Abolfazl. A dedicated Telegram bot can import new, original text posts that end with a separate line containing `#blog`. The first nonempty line is the title, subsequent lines are preserved as the note, and the original Telegram URL is included. Persian and English are supported. Forwarded posts, media/captions, protected posts, unmarked posts, and malformed entries are skipped. This is a conservative text importer, not an AI author or technical fact-checker; formatting entities are not reconstructed. Only opt in posts you own and intend to publish permanently. No prior history is imported, and later Telegram edits/deletions do not edit/delete website posts; make corrections in Git.
-
-Setup: create a dedicated bot with @BotFather, add it to the channel with minimum required admin permissions (no posting or deletion permissions needed), and store its token as a repository Actions secret named TELEGRAM_BOT_TOKEN. Do not commit the token, share it in chat, or use this bot with another getUpdates consumer or webhook. In Actions, run Import selected Telegram technical notes once after publishing an opted-in text post. With no secret, the workflow safely skips collection. It runs every three hours, processes up to 100 updates per run, commits selected notes, and acknowledges only after a successful push. Telegram retains pending updates for no longer than 24 hours; delayed or failed runs can miss updates. The existing scheduled Pages build publishes committed posts (a push by GITHUB_TOKEN does not normally trigger another push workflow). Run the Pages workflow manually for an immediate deployment after import. GitHub may delay schedules. Existing posts are never overwritten by the importer. To backfill older posts, export them from Telegram Desktop and review/import selected entries manually. Revoke a leaked token through @BotFather.
-
-Example:
-
-```text
-Linux VRF and route isolation
-A technical explanation written and reviewed by the author.
-
-#blog
-```
+The public channel is https://t.me/Foroughi_Abolfazl. The existing private telegram-auto-admin repository handles selection and export of successfully published queue entries. The site does not poll Telegram or require a Telegram bot token. Selected posts are committed to _posts with their original date, language and Telegram source link. The normal Pages build and IndexNow workflow then handle publication. The exporter requires a narrowly scoped destination GitHub token configured in the bot repository; see its setup documentation. Only explicit #blog opt-in or individually approved message IDs are imported. No drafts or unpublished queue entries are transferred. Imported text is preserved rather than rewritten by AI.
