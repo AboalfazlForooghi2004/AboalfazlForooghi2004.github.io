@@ -17,5 +17,5 @@ permalink: /fa/
     <article><h3>اتوماسیون و پایداری</h3><p>Python، Go، Bash، پایش و اعتبارسنجی سیاست‌های شبکه.</p></article>
     <article><h3>متن‌باز و پژوهش</h3><p>ابزارهای مهندسی، آزمایش‌های قابل تکرار و مستندات فنی.</p></article>
   </div></section>
-  <section class="portfolio-subsection"><h2>راه‌های ارتباطی</h2><div class="portfolio-actions"><a class="btn btn--ghost" href="https://github.com/AboalfazlForooghi2004">GitHub</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/abolfazl-foroughi-85119a22a">LinkedIn</a></div></section>
+  <section class="portfolio-subsection"><h2>راه‌های ارتباطی</h2><div class="portfolio-actions"><a class="btn btn--ghost" href="https://github.com/AboalfazlForooghi2004">GitHub</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/abolfazl-foroughi-85119a22a">LinkedIn</a><a class="btn btn--ghost" href="https://t.me/Foroughi_Abolfazl">کانال مطالب تخصصی تلگرام</a></div></section>
 </div>

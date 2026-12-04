@@ -140,3 +140,18 @@ Public crawlers are allowed in robots.txt; no training-policy change is implied.
 For visibility, check Search Console and Bing Webmaster Tools (AI Performance if available). ChatGPT referral links can include utm_source=chatgpt.com. GitHub Pages does not expose visitor logs to this repository; visitor analytics require an explicitly configured provider and appropriate privacy/consent setup. Cloudflare Web Analytics is enabled in the shared layout for production builds only, using the site-specific public beacon token. Reports are available in the Cloudflare dashboard; blocked scripts and missing referrers can limit coverage. This measures visits, not AI citations. Publish original technical notes with links to source code, actual measurements or clearly labeled models and limitations. No crawler access setting guarantees a citation.
 
 Portraits: the optional local asset package contains the approved generated portraits. The existing images stay in use until the binary assets are committed; never switch references to absent files.
+
+## Telegram technical notes
+
+The public channel is https://t.me/Foroughi_Abolfazl. A dedicated Telegram bot can import new, original text posts that end with a separate line containing `#blog`. The first nonempty line is the title, subsequent lines are preserved as the note, and the original Telegram URL is included. Persian and English are supported. Forwarded posts, media/captions, protected posts, unmarked posts, and malformed entries are skipped. This is a conservative text importer, not an AI author or technical fact-checker; formatting entities are not reconstructed. Only opt in posts you own and intend to publish permanently. No prior history is imported, and later Telegram edits/deletions do not edit/delete website posts; make corrections in Git.
+
+Setup: create a dedicated bot with @BotFather, add it to the channel with minimum required admin permissions (no posting or deletion permissions needed), and store its token as a repository Actions secret named TELEGRAM_BOT_TOKEN. Do not commit the token, share it in chat, or use this bot with another getUpdates consumer or webhook. In Actions, run Import selected Telegram technical notes once after publishing an opted-in text post. With no secret, the workflow safely skips collection. It runs every three hours, processes up to 100 updates per run, commits selected notes, and acknowledges only after a successful push. Telegram retains pending updates for no longer than 24 hours; delayed or failed runs can miss updates. The existing scheduled Pages build publishes committed posts (a push by GITHUB_TOKEN does not normally trigger another push workflow). Run the Pages workflow manually for an immediate deployment after import. GitHub may delay schedules. Existing posts are never overwritten by the importer. To backfill older posts, export them from Telegram Desktop and review/import selected entries manually. Revoke a leaked token through @BotFather.
+
+Example:
+
+```text
+Linux VRF and route isolation
+A technical explanation written and reviewed by the author.
+
+#blog
+```

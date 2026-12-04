@@ -219,3 +219,7 @@ html[lang="fa"] .header,html[lang="fa"] .footer { direction:ltr; }
 .network-hero .net-flow { fill: none; stroke: var(--accent-primary); stroke-width: 1.5; stroke-linejoin: round; }
 .network-hero .net-control { fill: none; stroke: var(--text-muted); stroke-width: 1.3; stroke-dasharray: 4 4; }
 @media (max-width: 900px) { .network-hero { width: 100%; max-width: 28rem; } }
+
+/* Imported technical notes retain their original wording and direction. */
+.telegram-note p { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: 0 1.15rem; }
+.telegram-source { border-top: 1px solid var(--border-primary); padding-top: 1rem; margin-top: 2rem; }
